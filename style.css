@@ -1547,10 +1547,12 @@ body {
   background: var(--black);
 }
 
-.footer-symbol {
-  font-size: 3rem;
-  color: rgba(255,255,255,0.1);
-  margin-bottom: 20px;
+.footer-logo {
+  display: block;
+  width: 110px;
+  height: auto;
+  margin: 0 auto 20px;
+  opacity: 0.25;
 }
 
 .footer-name {
