@@ -340,8 +340,8 @@ body {
 /* Symbol */
 .symbol-container {
   position: relative;
-  width: 220px;
-  height: 220px;
+  width: 280px;
+  height: 280px;
   flex-shrink: 0;
   display: flex;
   align-items: center;
@@ -383,6 +383,22 @@ body {
     transform: scale(1.03);
   }
 }
+
+/* Logo 3D girando (logo3d.js). Maior que o container para a logo não ser
+   cortada ao virar; a <img> fica escondida por baixo, como reserva. */
+.hero-logo-3d {
+  display: none;
+  position: absolute;
+  width: 120%;
+  height: 120%;
+  z-index: 2;
+  animation: logoGlow 3s ease-in-out infinite;
+  filter: drop-shadow(0 0 20px rgba(255,255,255,0.4));
+}
+
+.symbol-container.is-3d.spinnable { cursor: pointer; }
+.symbol-container.is-3d .hero-logo-3d { display: block; }
+.symbol-container.is-3d .hero-logo { visibility: hidden; }
 
 /* Hero text */
 .hero-text {
@@ -1593,7 +1609,7 @@ body {
 
   .hero-content { flex-direction: column; text-align: center; padding: 120px 25px 80px; gap: 40px; }
   .hero-buttons { justify-content: center; }
-  .symbol-container { width: 160px; height: 160px; }
+  .symbol-container { width: 200px; height: 200px; }
   .symbol-main { font-size: 3.5rem; }
 
   .section { padding: 80px 25px; }

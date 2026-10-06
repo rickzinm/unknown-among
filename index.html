@@ -398,5 +398,16 @@
   </footer>
 
   <script src="script.js"></script>
+
+  <!-- Logo 3D girando no hero (Three.js via CDN; sem ele, fica a imagem) -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.186.1/+esm",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/"
+    }
+  }
+  </script>
+  <script type="module" src="logo3d.js"></script>
 </body>
 </html>
