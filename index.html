@@ -31,15 +31,38 @@
   <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
   <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+
+  <!-- Three.js da logo 3D (logo3d.js). O mapa precisa vir antes de qualquer módulo.
+       Este bloco fica antes das folhas de estilo de propósito: depois delas, o
+       script abaixo só rodaria quando elas terminassem de carregar. -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.186.1/+esm",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/"
+    }
+  }
+  </script>
+
+  <!-- Tela de carregamento: só aparece na primeira página aberta na visita -->
+  <script>
+    try {
+      if (!sessionStorage.getItem('hexer-intro')) {
+        document.documentElement.classList.add('loading');
+
+        // Com ela vem a entrada 3D: o Three.js já vai baixando enquanto a página monta
+        var preload = document.createElement('link');
+        preload.rel = 'modulepreload';
+        preload.href = JSON.parse(document.querySelector('script[type="importmap"]').textContent).imports.three;
+        document.head.appendChild(preload);
+      }
+    } catch (e) {}
+  </script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Metal+Mania&family=Rajdhani:wght@300;400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css" />
-
-  <!-- Tela de carregamento: só aparece na primeira página aberta na visita -->
-  <script>
-    try { if (!sessionStorage.getItem('hexer-intro')) document.documentElement.classList.add('loading'); } catch (e) {}
-  </script>
 
   <!-- Dados estruturados (Schema.org) -->
   <script type="application/ld+json">
@@ -400,15 +423,7 @@
 
   <script src="script.js"></script>
 
-  <!-- Logo 3D girando no hero (Three.js via CDN; sem ele, fica a imagem) -->
-  <script type="importmap">
-  {
-    "imports": {
-      "three": "https://cdn.jsdelivr.net/npm/three@0.186.1/+esm",
-      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/"
-    }
-  }
-  </script>
+  <!-- Logo 3D: entrada (gira e explode) na primeira página da visita e logo girando no hero. Three.js via CDN; sem ele, ficam as imagens -->
   <script type="module" src="logo3d.js"></script>
 </body>
 </html>
