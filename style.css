@@ -590,6 +590,10 @@ body {
   padding-right: 60px;
 }
 
+/* Os tripulantes decorativos não são conteúdo: sem o recuo lateral acima,
+   que comia a largura deles e os deixava minúsculos */
+.dark-section > .crewmate-decor { padding: 0; }
+
 /* Gato espiando, deitado na borda de cima da seção escura */
 .dark-section > .peek-cat {
   position: absolute;
