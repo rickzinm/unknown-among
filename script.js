@@ -188,6 +188,7 @@ if (loader && root.classList.contains('loading')) {
   let pageLoaded = document.readyState === 'complete';
   let introDone = false;
   let hidden = false;
+  let takenOver = false;
 
   const hideLoader = () => {
     if (hidden) return;
@@ -200,7 +201,20 @@ if (loader && root.classList.contains('loading')) {
   };
 
   const tryHide = () => {
-    if (pageLoaded && introDone) hideLoader();
+    if (pageLoaded && introDone && !takenOver) hideLoader();
+  };
+
+  // A entrada 3D (logo3d.js) assume a tela quando fica pronta antes de ela
+  // sair: aí é ela quem chama finish(), na hora da explosão. Sem ela (WebGL
+  // ou CDN indisponível, ou demorou demais), a logo só esmaece como sempre.
+  window.hexerIntro = {
+    get pageLoaded() { return pageLoaded; },
+    takeOver() {
+      if (hidden) return false;
+      takenOver = true;
+      return true;
+    },
+    finish: hideLoader,
   };
 
   const startIntro = () => {
