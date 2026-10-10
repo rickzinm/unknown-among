@@ -590,6 +590,28 @@ body {
   padding-right: 60px;
 }
 
+/* Gato espiando, deitado na borda de cima da seção escura */
+.dark-section > .peek-cat {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  width: 340px;
+  height: auto;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+/* Abre espaço acima para o gato não encostar na seção anterior */
+.dark-section.has-peek-cat { margin-top: 70px; }
+
+@media (max-width: 900px) {
+  .dark-section > .peek-cat { width: 220px; }
+  .dark-section.has-peek-cat { margin-top: 40px; }
+}
+
 .section-header {
   text-align: center;
   margin-bottom: 80px;
