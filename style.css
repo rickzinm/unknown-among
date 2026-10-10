@@ -611,9 +611,30 @@ body {
 /* Abre espaço acima para o gato não encostar na seção anterior */
 .dark-section.has-peek-cat { margin-top: 70px; }
 
+/* Gato de braços abertos, em pé na borda de baixo da seção (em cima do
+   rodapé), centralizado: os cantos já têm tripulantes flutuando */
+.dark-section > .welcome-cat {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  width: 240px;
+  height: auto;
+  max-width: none;
+  margin: 0 auto;
+  padding: 0;
+  pointer-events: none;
+}
+
+/* Abre espaço embaixo para ele caber entre o conteúdo e o rodapé */
+.dark-section.has-welcome-cat { padding-bottom: 420px; }
+
 @media (max-width: 900px) {
   .dark-section > .peek-cat { width: 220px; }
   .dark-section.has-peek-cat { margin-top: 40px; }
+
+  .dark-section > .welcome-cat { width: 180px; }
+  .dark-section.has-welcome-cat { padding-bottom: 320px; }
 }
 
 .section-header {
