@@ -37,20 +37,44 @@ window.addEventListener('scroll', () => {
   }
 });
 
-// ===== HAMBURGER =====
+// ===== MENU LATERAL (MOBILE) =====
 const hamburger = document.getElementById('hamburger');
 const navLinks = document.querySelector('.nav-links');
 
-hamburger.addEventListener('click', () => {
-  navLinks.classList.toggle('open');
-  hamburger.classList.toggle('active');
+const navBackdrop = document.createElement('div');
+navBackdrop.className = 'nav-backdrop';
+document.body.appendChild(navBackdrop);
+
+const isMenuOpen = () => navLinks.classList.contains('open');
+
+function setMenu(open) {
+  navLinks.classList.toggle('open', open);
+  navBackdrop.classList.toggle('open', open);
+  navbar.classList.toggle('menu-open', open);
+  hamburger.classList.toggle('active', open);
+  document.documentElement.classList.toggle('menu-open', open);
+  hamburger.setAttribute('aria-expanded', String(open));
+  hamburger.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+}
+
+hamburger.addEventListener('click', () => setMenu(!isMenuOpen()));
+navBackdrop.addEventListener('click', () => setMenu(false));
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && isMenuOpen()) {
+    setMenu(false);
+    hamburger.focus();
+  }
 });
 
+// Fecha antes da rolagem suave (registrada depois), que precisa da página destravada
 document.querySelectorAll('.nav-links a').forEach(link => {
-  link.addEventListener('click', () => {
-    navLinks.classList.remove('open');
-    hamburger.classList.remove('active');
-  });
+  link.addEventListener('click', () => setMenu(false));
+});
+
+// Se a tela alargar até o menu de desktop, a gaveta não pode ficar aberta por trás
+matchMedia('(min-width: 901px)').addEventListener('change', (e) => {
+  if (e.matches && isMenuOpen()) setMenu(false);
 });
 
 // ===== SMOOTH SCROLL =====
@@ -156,6 +180,120 @@ const psObserver = new IntersectionObserver((entries) => {
 
 document.querySelectorAll('.process-timeline').forEach(el => psObserver.observe(el));
 
+// ===== ADMINS: SELEÇÃO DE PERSONAGEM =====
+const charSelect = document.getElementById('char-select');
+
+if (charSelect) {
+  const chars = [...charSelect.querySelectorAll('.cs-char')];
+  const thumbs = [...charSelect.querySelectorAll('.cs-thumb')];
+  const viewport = charSelect.querySelector('.cs-viewport');
+  const info = charSelect.querySelector('.cs-info');
+  const swatch = charSelect.querySelector('.cs-swatch');
+  const counterNow = charSelect.querySelector('.cs-counter-now');
+  const field = (key) => info.querySelector(`[data-cs="${key}"]`);
+  const total = chars.length;
+  let current = 0;
+
+  charSelect.querySelector('.cs-counter-total').textContent = '/ ' + String(total).padStart(2, '0');
+
+  function render() {
+    chars.forEach((el, i) => {
+      // Posição em relação ao escolhido, dando a volta: -1 esquerda, 0 centro, 1 direita
+      let offset = (i - current + total) % total;
+      if (offset > total / 2) offset -= total;
+      el.classList.toggle('is-active', offset === 0);
+      el.classList.toggle('is-prev', offset === -1);
+      el.classList.toggle('is-next', offset === 1);
+      el.classList.toggle('is-hidden', Math.abs(offset) > 1);
+      el.setAttribute('aria-hidden', String(offset !== 0));
+    });
+
+    thumbs.forEach((t, i) => {
+      t.classList.toggle('is-active', i === current);
+      t.setAttribute('aria-pressed', String(i === current));
+    });
+
+    const data = chars[current].dataset;
+    charSelect.style.setProperty('--accent', data.accent);
+    for (const key of ['name', 'role', 'rank', 'badge', 'color']) field(key).textContent = data[key];
+    swatch.style.background = data.swatch;
+    counterNow.textContent = String(current + 1).padStart(2, '0');
+
+    // A ficha entra de novo
+    info.classList.remove('swap');
+    void info.offsetWidth;
+    info.classList.add('swap');
+  }
+
+  function select(i) {
+    const next = (i + total) % total;
+    if (next === current) return;
+    current = next;
+    render();
+  }
+
+  charSelect.querySelector('.cs-prev').addEventListener('click', () => select(current - 1));
+  charSelect.querySelector('.cs-next').addEventListener('click', () => select(current + 1));
+  thumbs.forEach((t, i) => t.addEventListener('click', () => select(i)));
+
+  charSelect.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') { e.preventDefault(); select(current - 1); }
+    if (e.key === 'ArrowRight') { e.preventDefault(); select(current + 1); }
+  });
+
+  // Arrastar para o lado (dedo ou mouse). O palco acompanha o gesto e,
+  // passando de um limite, troca de personagem.
+  const SWIPE = 50;
+  let startX = 0, startY = 0, dx = 0, pointerId = null, dragging = false, justDragged = false;
+
+  viewport.addEventListener('pointerdown', (e) => {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    pointerId = e.pointerId;
+    startX = e.clientX;
+    startY = e.clientY;
+    dx = 0;
+    dragging = false;
+  });
+
+  viewport.addEventListener('pointermove', (e) => {
+    if (e.pointerId !== pointerId) return;
+    dx = e.clientX - startX;
+    if (!dragging) {
+      if (Math.abs(dx) < 8 || Math.abs(dx) < Math.abs(e.clientY - startY)) return;
+      dragging = true;
+      charSelect.classList.add('is-dragging');
+      viewport.setPointerCapture(pointerId);
+    }
+    viewport.style.setProperty('--drag', dx * 0.6 + 'px');
+  });
+
+  const endDrag = (e) => {
+    if (e.pointerId !== pointerId) return;
+    pointerId = null;
+    if (!dragging) return;
+    dragging = false;
+    charSelect.classList.remove('is-dragging');
+    viewport.style.removeProperty('--drag');
+    if (e.type === 'pointerup' && Math.abs(dx) > SWIPE) select(current + (dx < 0 ? 1 : -1));
+    // Não deixa o fim do arrasto virar clique num vizinho
+    justDragged = true;
+    setTimeout(() => { justDragged = false; }, 0);
+  };
+
+  viewport.addEventListener('pointerup', endDrag);
+  viewport.addEventListener('pointercancel', endDrag);
+
+  // Tocar num vizinho também o escolhe
+  chars.forEach((el, i) => {
+    el.addEventListener('click', () => {
+      if (!justDragged && !el.classList.contains('is-active')) select(i);
+    });
+  });
+
+  render();
+  info.classList.remove('swap'); // na carga, a ficha já aparece pronta
+}
+
 // ===== ACTIVE NAV LINK =====
 const sections = document.querySelectorAll('section[id]');
 
@@ -166,7 +304,8 @@ window.addEventListener('scroll', () => {
     const top = section.offsetTop - 100;
     const bottom = top + section.offsetHeight;
     const id = section.getAttribute('id');
-    const link = document.querySelector(`.nav-links a[href="#${id}"]`);
+    // O botão ENTRAR (#triagem) fica de fora: ficaria com texto branco no fundo branco
+    const link = document.querySelector(`.nav-links a:not(.nav-cta)[href="#${id}"]`);
 
     if (scrollY >= top && scrollY < bottom && link) {
       document.querySelectorAll('.nav-links a').forEach(l => l.style.color = '');
