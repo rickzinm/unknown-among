@@ -94,7 +94,8 @@
       },
       "description": "Grupo e comunidade brasileira de Among Us, com triagem de entrada, regras próprias e partidas frequentes de 15 jogadores.",
       "areaServed": "BR",
-      "knowsLanguage": "pt-BR"
+      "knowsLanguage": "pt-BR",
+      "sameAs": ["https://www.instagram.com/hexer.among/"]
     },
     {
       "@type": "ImageObject",
@@ -149,17 +150,17 @@
       <span class="symbol">ㇲ</span>
       <span class="nav-title">HEXER AMONG US</span>
     </div>
-    <ul class="nav-links">
+    <button class="hamburger" id="hamburger" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav-menu">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" id="nav-menu">
       <li><a href="#sobre">SOBRE</a></li>
+      <li><a href="#membros">MEMBROS</a></li>
+      <li><a href="#admins">ADMINS</a></li>
       <li><a href="regras.html">REGRAS</a></li>
       <li><a href="config.html">CONFIG</a></li>
-      <li><a href="evento.html">EVENTO</a></li>
-      <li><a href="#membros">MEMBROS</a></li>
       <li><a href="#triagem" class="nav-cta">ENTRAR</a></li>
     </ul>
-    <div class="hamburger" id="hamburger">
-      <span></span><span></span><span></span>
-    </div>
   </nav>
 
   <!-- HERO -->
@@ -188,7 +189,7 @@
             <span class="btn-icon">ㇲ</span>
             FAZER TRIAGEM
           </a>
-          <a href="#sobre" class="btn btn-secondary">SAIBA MAIS</a>
+          <a href="regras.html" class="btn btn-secondary">REGRAS</a>
         </div>
       </div>
     </div>
@@ -285,6 +286,61 @@
           <h3>MEMBRO</h3>
           <p>Aprovados na triagem e parte oficial da família Hexer.</p>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ADMINS: vitrine no estilo seleção de personagem (script.js) -->
+  <section class="section" id="admins">
+    <div class="section-header">
+      <span class="section-tag">SELECIONE O PERSONAGEM</span>
+      <h2 class="section-title">ADMINS</h2>
+      <div class="title-line"></div>
+      <p class="section-desc">Quem cuida da Hexer. Arraste para o lado ou use as setas para conhecer cada um.</p>
+    </div>
+
+    <div class="char-select reveal" id="char-select" role="region" aria-roledescription="carrossel" aria-label="Admins da Hexer" tabindex="0" style="--accent:#8da2b5;">
+      <div class="cs-stage">
+        <div class="cs-counter" aria-hidden="true"><span class="cs-counter-now">01</span><span class="cs-counter-total">/ 04</span></div>
+
+        <div class="cs-viewport">
+          <div class="cs-light"></div>
+          <div class="cs-platform"><span class="cs-ring"></span><span class="cs-ring cs-ring-2"></span></div>
+
+          <figure class="cs-char is-active" data-name="RK" data-role="FUNDADOR" data-rank="RANK I" data-badge="ㇲ" data-color="PRETA" data-swatch="#3f474e" data-accent="#8da2b5">
+            <img src="img/admin-rk.webp" alt="Skin do RK: tripulante preto com orelhas de coelho, óculos escuros e facas" width="380" height="545" draggable="false">
+          </figure>
+          <figure class="cs-char is-next" data-name="GIO" data-role="FUNDADORA" data-rank="RANK I" data-badge="ㇲ" data-color="BRANCA" data-swatch="#d6e0f0" data-accent="#e8f1ff" aria-hidden="true">
+            <img src="img/admin-gio.webp" alt="Skin da Gio: tripulante branca com orelhas de coelho e um gatinho de estimação" width="380" height="545" draggable="false">
+          </figure>
+          <figure class="cs-char is-hidden" data-name="AMBRÓSIO" data-role="ADMINISTRADOR" data-rank="RANK II" data-badge="★★★" data-color="CAQUI" data-swatch="#928776" data-accent="#c8b99a" aria-hidden="true">
+            <img src="img/admin-ambrosio.webp" alt="Skin do Ambrósio: tripulante caqui com máscara de hóquei, sobretudo preto e um passarinho" width="380" height="545" draggable="false">
+          </figure>
+          <figure class="cs-char is-prev" data-name="TAVIN" data-role="ADMINISTRADOR" data-rank="RANK II" data-badge="★★★" data-color="CARMIM" data-swatch="#6b2b3c" data-accent="#d0415f" aria-hidden="true">
+            <img src="img/admin-tavin.webp" alt="Skin do Tavin: tripulante carmim de terno azul e gravata vermelha" width="380" height="545" draggable="false">
+          </figure>
+        </div>
+
+        <button class="cs-arrow cs-prev" type="button" aria-label="Admin anterior">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M15 4l-8 8 8 8"/></svg>
+        </button>
+        <button class="cs-arrow cs-next" type="button" aria-label="Próximo admin">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M9 4l8 8-8 8"/></svg>
+        </button>
+      </div>
+
+      <div class="cs-info" aria-live="polite">
+        <span class="cs-rank" data-cs="rank">RANK I</span>
+        <h3 class="cs-name" data-cs="name">RK</h3>
+        <div class="cs-role"><span class="cs-badge" data-cs="badge">ㇲ</span><span data-cs="role">FUNDADOR</span></div>
+        <div class="cs-color"><i class="cs-swatch" style="background:#3f474e;"></i>COR <span data-cs="color">PRETA</span></div>
+      </div>
+
+      <div class="cs-roster">
+        <button class="cs-thumb is-active" type="button" aria-label="RK, fundador" aria-pressed="true" style="--thumb-top:-22px;"><span class="cs-thumb-frame"><img src="img/admin-rk.webp" alt="" draggable="false"></span><span>RK</span></button>
+        <button class="cs-thumb" type="button" aria-label="Gio, fundadora" aria-pressed="false" style="--thumb-top:-22px;"><span class="cs-thumb-frame"><img src="img/admin-gio.webp" alt="" draggable="false"></span><span>GIO</span></button>
+        <button class="cs-thumb" type="button" aria-label="Ambrósio, administrador" aria-pressed="false" style="--thumb-top:-22px;"><span class="cs-thumb-frame"><img src="img/admin-ambrosio.webp" alt="" draggable="false"></span><span>AMBRÓSIO</span></button>
+        <button class="cs-thumb" type="button" aria-label="Tavin, administrador" aria-pressed="false" style="--thumb-top:-22px;"><span class="cs-thumb-frame"><img src="img/admin-tavin.webp" alt="" draggable="false"></span><span>TAVIN</span></button>
       </div>
     </div>
   </section>
@@ -416,6 +472,25 @@
     <img src="logo.png" alt="" class="footer-logo" width="110" height="110">
     <div class="footer-content">
       <p class="footer-name">HEXER AMONG US</p>
+      <a href="https://www.instagram.com/hexer.among/" class="footer-social" target="_blank" rel="noopener" aria-label="Instagram da Hexer Among Us: @hexer.among">
+        <svg class="ig-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <defs>
+            <radialGradient id="ig-gradient" cx="7.2" cy="25.7" r="30.7" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stop-color="#fdf497"/>
+              <stop offset="0.05" stop-color="#fdf497"/>
+              <stop offset="0.45" stop-color="#fd5949"/>
+              <stop offset="0.6" stop-color="#d6249f"/>
+              <stop offset="0.9" stop-color="#285aeb"/>
+            </radialGradient>
+          </defs>
+          <g fill="none" stroke="url(#ig-gradient)" stroke-width="2.16">
+            <rect x="1.08" y="1.08" width="21.84" height="21.84" rx="5.9"/>
+            <circle cx="12" cy="12" r="5.08"/>
+          </g>
+          <circle cx="18.41" cy="5.59" r="1.44" fill="url(#ig-gradient)"/>
+        </svg>
+        <span>@hexer.among</span>
+      </a>
       <p class="footer-copy">© 2026 · Todos os direitos reservados · Grupo Hexer Among Us</p>
     </div>
     <div class="footer-line"></div>
