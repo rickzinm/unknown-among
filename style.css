@@ -2246,3 +2246,8 @@ body {
   .btn { font-size: 0.6rem; padding: 12px 25px; }
   .btn-large { padding: 16px 30px; }
 }
+
+/* ===== SELO DA NETLIFY ===== */
+/* A Netlify injeta o selo em um iframe com este id. O estilo dele vem inline,
+   por isso o !important. */
+#nl-badge-frame { display: none !important; }
