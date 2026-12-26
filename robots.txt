@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://hexer-amongus.site/sitemap.xml
+Sitemap: https://hexeramongus.site/sitemap.xml
