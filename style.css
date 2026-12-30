@@ -2337,3 +2337,96 @@ body {
   .rules-grid > .rule-item:last-child:nth-child(odd),
   .roles-grid > .role-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
 }
+
+/* No celular, os tripulantes do topo da página ficam abaixo do menu, sem cortar */
+@media (max-width: 900px) {
+  .crewmate-decor.cm-topo { top: 74px !important; --cm-w-m: 62px !important; }
+}
+
+/* ===== CARDS PREMIUM ===== */
+/* Borda em degradê (a luz vem do canto de cima), profundidade e um brilho que
+   segue o mouse (script.js informa --mx e --my) */
+.about-card, .triagem-block, .role-card, .rule-item {
+  --surface: linear-gradient(165deg, #1b1b21 0%, #101013 55%, #0b0b0d 100%);
+  position: relative;
+  overflow: hidden;
+  border: 1px solid transparent;
+  border-radius: 16px;
+  background:
+    var(--surface) padding-box,
+    linear-gradient(160deg, rgba(255,255,255,0.34), rgba(255,255,255,0.06) 38%, rgba(255,255,255,0.05) 70%, rgba(255,255,255,0.18)) border-box;
+  box-shadow: 0 24px 48px -28px rgba(0,0,0,0.9), inset 0 1px 0 rgba(255,255,255,0.06);
+  transition: box-shadow 0.35s, translate 0.35s, transform 0.35s, background 0.35s;
+}
+
+.about-card:hover, .triagem-block:hover, .role-card:hover, .rule-item:hover {
+  background:
+    var(--surface) padding-box,
+    linear-gradient(160deg, rgba(255,255,255,0.7), rgba(255,255,255,0.14) 38%, rgba(255,255,255,0.1) 70%, rgba(255,255,255,0.4)) border-box;
+  box-shadow: 0 34px 60px -30px #000, 0 0 38px -14px rgba(190,170,255,0.45), inset 0 1px 0 rgba(255,255,255,0.1);
+}
+
+.about-card.featured, .about-card.featured:hover { --surface: linear-gradient(165deg, #25222f 0%, #141319 55%, #0d0c10 100%); }
+
+/* "translate" não briga com a animação de entrada, que usa "transform" */
+.role-card:hover, .rule-item:hover { translate: 0 -4px; }
+
+.about-card::after, .triagem-block::after, .role-card::after, .rule-item::after, .mc-mode::after, .mc-rules li::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 0%), rgba(210,200,255,0.11), transparent 65%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s;
+}
+
+.about-card:hover::after, .triagem-block:hover::after, .role-card:hover::after, .rule-item:hover::after,
+.mc-mode:hover::after, .mc-rules li:hover::after { opacity: 1; }
+
+.triagem-block::before {
+  width: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.75), transparent);
+  height: 1px;
+}
+
+/* Ícone numa plaquinha */
+.about-card .card-icon {
+  width: 64px; height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  background: linear-gradient(160deg, rgba(255,255,255,0.14), rgba(255,255,255,0.02));
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.12);
+}
+.about-card .card-icon svg { width: 34px; height: 34px; }
+
+/* Regras como cards separados, com o número em prata */
+.rules-grid { gap: 16px; background: none; }
+.rule-number {
+  color: transparent;
+  background: linear-gradient(180deg, #fff, rgba(255,255,255,0.22));
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+.rule-item:hover .rule-number { color: transparent; }
+
+.role-card .role-count { background: linear-gradient(160deg, rgba(255,255,255,0.16), rgba(255,255,255,0.03)); }
+
+/* Textos mais legíveis */
+.about-card p, .rule-content p { color: rgba(255,255,255,0.68); }
+.req-item span, .ps-content span { color: rgba(255,255,255,0.6); }
+.req-x { opacity: 0.85; }
+
+@media (max-width: 900px) {
+  .rules-grid { margin: 0 16px; }
+}
+
+/* Telas estreitas: nomes longos de função não empurram o número para a borda */
+@media (max-width: 420px) {
+  .role-card { padding: 20px; }
+  .role-name { min-width: 0; font-size: 0.95rem; letter-spacing: 1px; }
+  .role-count { flex-shrink: 0; margin-left: auto; }
+}

@@ -551,3 +551,29 @@
   .mc-rules { grid-template-columns: 1fr; padding: 0 16px; }
   .mc-rules li { gap: 14px; padding: 20px 18px; }
 }
+
+/* ===== ACABAMENTO PREMIUM DOS CARDS ===== */
+/* Aqui os cantos continuam em degrau; o refinamento vem do degradê e da luz */
+.mc-modes .mc-mode, .mc-rules li, .mc-steps, .mc-gate-box {
+  position: relative;
+  background: linear-gradient(165deg, #22222a 0%, #141418 55%, #0d0d10 100%);
+  box-shadow: inset 3px 3px 0 rgba(255,255,255,0.12), inset -3px -3px 0 rgba(0,0,0,0.6);
+}
+
+.mc-modes .mc-mode { transition: translate 0.35s; }
+.mc-modes .mc-mode:hover { translate: 0 -6px; }
+.mc-modes .mc-mode-art { border-bottom: 3px solid var(--mode); box-shadow: 0 0 24px var(--mode); }
+.mc-modes .mc-mode-text { box-shadow: inset 3px 0 0 rgba(255,255,255,0.08), inset -3px -3px 0 rgba(0,0,0,0.6); }
+
+.mc-rules li { transition: translate 0.35s; }
+.mc-rules li:hover { translate: 0 -3px; }
+
+/* Emoji num espaço de item */
+.mc-rules span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 54px; height: 54px;
+  background: #0b0b0d;
+  box-shadow: inset 3px 3px 0 rgba(0,0,0,0.6), inset -3px -3px 0 rgba(255,255,255,0.12);
+}

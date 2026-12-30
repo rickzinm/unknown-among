@@ -424,3 +424,13 @@ style.textContent = `
   }
 `;
 document.head.appendChild(style);
+
+// Brilho dos cards: guarda a posição do mouse dentro do card para o CSS
+document.addEventListener('pointermove', (e) => {
+  if (e.pointerType !== 'mouse') return;
+  const card = e.target.closest('.about-card, .triagem-block, .role-card, .rule-item, .mc-mode, .mc-rules li');
+  if (!card) return;
+  const box = card.getBoundingClientRect();
+  card.style.setProperty('--mx', `${e.clientX - box.left}px`);
+  card.style.setProperty('--my', `${e.clientY - box.top}px`);
+}, { passive: true });
