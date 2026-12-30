@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hexer: servidor de Minecraft Bedrock com Survival e Minigames</title>
+  <meta name="description" content="Conheça o servidor de Minecraft Bedrock da comunidade Hexer: Survival e Minigames para jogar com a galera do grupo. Veja como pedir acesso pela triagem no WhatsApp." />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <link rel="canonical" href="https://hexeramongus.site/minecraft.html" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:site_name" content="Hexer Among Us" />
+  <meta property="og:title" content="ㇲ Hexer: servidor de Minecraft Bedrock" />
+  <meta property="og:description" content="Survival e Minigames com a galera do grupo. Peça acesso pela triagem no WhatsApp." />
+  <meta property="og:url" content="https://hexeramongus.site/minecraft.html" />
+  <meta property="og:image" content="https://hexeramongus.site/img/mc/capa-oficial.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Vale em blocos à noite, com o gato da Hexer sentado em frente à lua" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="ㇲ Hexer: servidor de Minecraft Bedrock" />
+  <meta name="twitter:description" content="Survival e Minigames com a galera do grupo. Peça acesso pela triagem no WhatsApp." />
+  <meta name="twitter:image" content="https://hexeramongus.site/img/mc/capa-oficial.jpg" />
+
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+
+  <!-- Three.js da logo 3D (logo3d.js). O mapa precisa vir antes de qualquer módulo.
+       Este bloco fica antes das folhas de estilo de propósito: depois delas, o
+       script abaixo só rodaria quando elas terminassem de carregar. -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.186.1/+esm",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/"
+    }
+  }
+  </script>
+
+  <!-- Tela de carregamento: só aparece na primeira página aberta na visita -->
+  <script>
+    try {
+      if (!sessionStorage.getItem('hexer-intro')) {
+        document.documentElement.classList.add('loading');
+
+        // Com ela vem a entrada 3D: o Three.js já vai baixando enquanto a página monta
+        var preload = document.createElement('link');
+        preload.rel = 'modulepreload';
+        preload.href = JSON.parse(document.querySelector('script[type="importmap"]').textContent).imports.three;
+        document.head.appendChild(preload);
+      }
+    } catch (e) {}
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Metal+Mania&family=Pixelify+Sans:wght@400;500&family=Rajdhani:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="minecraft.css" />
+
+  <!-- Dados estruturados (Schema.org) -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://hexeramongus.site/minecraft.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Hexer Among Us",
+          "item": "https://hexeramongus.site/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Servidor de Minecraft"
+        }
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://hexeramongus.site/minecraft.html#webpage",
+      "url": "https://hexeramongus.site/minecraft.html",
+      "name": "Hexer: servidor de Minecraft Bedrock com Survival e Minigames",
+      "description": "Conheça o servidor de Minecraft Bedrock da comunidade Hexer: Survival e Minigames para jogar com a galera do grupo. Veja como pedir acesso pela triagem no WhatsApp.",
+      "inLanguage": "pt-BR",
+      "isPartOf": {
+        "@id": "https://hexeramongus.site/#website"
+      },
+      "about": {
+        "@id": "https://hexeramongus.site/#organization"
+      },
+      "image": "https://hexeramongus.site/img/mc/capa-oficial.jpg",
+      "breadcrumb": {
+        "@id": "https://hexeramongus.site/minecraft.html#breadcrumb"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+
+  <!-- Tela de carregamento -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <img src="logo.png" alt="" class="loader-logo" />
+  </div>
+
+  <!-- Névoa de fundo -->
+  <div class="fog"></div>
+
+  <!-- Partículas de fundo -->
+  <div class="particles" id="particles"></div>
+
+  <!-- NAV -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-logo">
+      <span class="symbol">ㇲ</span>
+      <span class="nav-title">HEXER AMONG US</span>
+    </div>
+    <button class="hamburger" id="hamburger" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav-menu">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" id="nav-menu">
+      <li><a href="index.html#sobre">SOBRE</a></li>
+      <li><a href="index.html#membros">MEMBROS</a></li>
+      <li><a href="index.html#admins">ADMINS</a></li>
+      <li><a href="minecraft.html" aria-current="page">MINECRAFT</a></li>
+      <li><a href="regras.html">REGRAS</a></li>
+      <li><a href="config.html">CONFIG</a></li>
+      <li><a href="index.html#triagem" class="nav-cta">ENTRAR</a></li>
+    </ul>
+  </nav>
+
+  <!-- TOPO -->
+  <section class="hero mc-hero" id="home">
+    <div class="hero-bg-text">HEXER</div>
+
+    <div class="mc-stage" id="mc-stage">
+      <img src="img/mc/ilha.webp" alt="Ilha flutuante feita de blocos, com cabana, moinho, mina, poço, banca, horta, ponte, cachoeira e fogueira" class="mc-stage-img" width="1000" height="1000">
+      <div class="mc-stage-ui">
+        <button class="mc-daynight" type="button" aria-pressed="false" aria-label="Noite. Mudar para dia"><i></i><span>NOITE</span></button>
+      </div>
+    </div>
+
+    <div class="hero-content">
+      <div class="hero-text">
+        <div class="hero-tag">— SERVIDOR DA COMUNIDADE —</div>
+        <h1 class="hero-title">
+          <span class="line-1">HEXER</span>
+          <span class="line-2">SERVIDOR DE MINECRAFT</span>
+        </h1>
+        <p class="hero-sub">A mesma galera do Among Us, agora em um mundo de blocos. Construa de dia, sobreviva à noite.</p>
+        <ul class="mc-chips">
+          <li>Bedrock</li>
+          <li>Survival</li>
+          <li>Minigames</li>
+        </ul>
+        <div class="hero-buttons">
+          <a href="#como-entrar" class="btn btn-primary"><span class="btn-icon">ㇲ</span>COMO ENTRAR</a>
+          <a href="#modos" class="btn btn-secondary">VER OS MODOS</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODOS DE JOGO -->
+  <section class="section" id="modos">
+    <img src="crewmates/purple.svg" alt="" class="crewmate-decor" style="top:60px; left:3%; --cm-w:86px; --cm-w-m:46px; --cm-rot:-8deg; --cm-delay:0.3s;" loading="lazy">
+    <img src="crewmates/green.svg" alt="" class="crewmate-decor" style="top:80px; right:3%; --cm-w:86px; --cm-w-m:46px; --cm-rot:8deg; --cm-delay:1s;" loading="lazy">
+    <div class="section-header">
+      <span class="section-tag">O QUE TEM NO SERVIDOR</span>
+      <h2 class="section-title">MODOS DE JOGO</h2>
+      <div class="title-line"></div>
+    </div>
+
+    <div class="mc-modes">
+    <article class="mc-mode reveal" style="--mode:#79ba57;">
+      <div class="mc-mode-art"><img src="img/mc/steve-creeper.webp" alt="Steve correndo com uma picareta de diamante, com um creeper e outros bichos por perto" width="1024" height="837" loading="lazy"></div>
+      <div class="mc-mode-text">
+        <div class="mc-mode-head"><img src="img/mc/item-picareta.png" alt="" class="pixel" width="96" height="96"><h3>SURVIVAL</h3></div>
+        <p>Comece do zero junto com o grupo: derrube a primeira árvore, abra a mina e levante a sua casa antes de escurecer.</p>
+        <ul>
+          <li>Construa a sua base perto dos amigos</li>
+          <li>Explore, minere e monte as suas farms</li>
+          <li>Junte a galera para encarar a noite</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="mc-mode reveal" style="--mode:#e0524a;">
+      <div class="mc-mode-art"><img src="img/mc/batalha.webp" alt="Dois jogadores de armadura se enfrentando com espada de diamante e arco" width="1024" height="464" loading="lazy"></div>
+      <div class="mc-mode-text">
+        <div class="mc-mode-head"><img src="img/mc/item-espada.png" alt="" class="pixel" width="96" height="96"><h3>MINIGAMES</h3></div>
+        <p>Para quando a vontade é de competir. Entre, dispute com a galera e saia já pedindo revanche.</p>
+        <ul>
+          <li>Diversão rápida, sem precisar de base</li>
+          <li>Ótimo para esquentar antes do Among Us</li>
+          <li>Rivalidade sim, desrespeito não</li>
+        </ul>
+      </div>
+    </article>
+    </div>
+  </section>
+
+  <!-- REGRAS DO MUNDO -->
+  <section class="section" id="regras-do-mundo">
+    <div class="section-header">
+      <span class="section-tag">PARA TODO MUNDO SE DIVERTIR</span>
+      <h2 class="section-title">REGRAS DO <span style="white-space:nowrap">MUNDO ⛏️</span></h2>
+      <div class="title-line"></div>
+    </div>
+
+    <ul class="mc-rules">
+      <li class="reveal"><span aria-hidden="true">📦</span><p>Não pegue itens ou recursos de outros jogadores sem autorização. Isso inclui baús, plantações e itens deixados no chão após uma morte. Encontrar algo não significa que seja seu!</p></li>
+      <li class="reveal"><span aria-hidden="true">⚔️</span><p>PvP somente com a autorização de todos os envolvidos, combinada antes da luta. Decidam também se os itens serão devolvidos. É proibido atacar de surpresa ou usar armadilhas, lava e outros meios para prejudicar alguém sem consentimento.</p></li>
+      <li class="reveal"><span aria-hidden="true">🏡</span><p>Não destrua nem altere construções, farms ou espaços de outros jogadores sem permissão. A proteção também vale para animais, aldeões e áreas comunitárias.</p></li>
+      <li class="reveal"><span aria-hidden="true">💥</span><p>Causou algum dano, mesmo sem querer? Repare o local! Isso inclui explosões de Creepers, incêndios e blocos quebrados. Caso não consiga resolver, avise o responsável pelo espaço e um adm.</p></li>
+      <li class="reveal"><span aria-hidden="true">🌾</span><p>Farms são permitidas, desde que não prejudiquem o desempenho do servidor. Consulte um adm antes de construir sistemas grandes ou com muitos mobs e mecanismos. Se uma farm causar lag, deverá ser ajustada ou desligada.</p></li>
+      <li class="reveal"><span aria-hidden="true">🧭</span><p>Respeite o espaço das bases. Não construa dentro do terreno de outro jogador nem bloqueie suas entradas e caminhos. Para construir muito perto, converse primeiro com o vizinho.</p></li>
+      <li class="reveal"><span aria-hidden="true">🌳</span><p>Cuide do mapa, principalmente do spawn e das áreas compartilhadas. Evite árvores cortadas pela metade, blocos espalhados e buracos perigosos sem sinalização.</p></li>
+      <li class="reveal"><span aria-hidden="true">💎</span><p>É proibido usar hacks, X-ray ou qualquer forma de duplicação de itens. Encontrou uma falha que permite obter vantagens indevidas? Avise a administração.</p></li>
+      <li class="reveal"><span aria-hidden="true">🤝</span><p>Respeite os outros jogadores. Não serão tolerados discriminação, ameaças, perseguição ou provocações insistentes para atrapalhar a experiência de alguém.</p></li>
+      <li class="reveal"><span aria-hidden="true">📢</span><p>Problemas devem ser levados à administração, de preferência com prints ou vídeos. Não revide roubando, destruindo ou atacando outros jogadores.</p></li>
+    </ul>
+  </section>
+
+  <!-- COMO ENTRAR: barra de itens (minecraft.js) -->
+  <section class="section dark-section" id="como-entrar">
+    <img src="crewmates/red.svg" alt="" class="crewmate-decor" style="top:24px; left:6%; --cm-w:150px; --cm-w-m:66px; --cm-rot:-6deg; --cm-delay:0.5s;" loading="lazy">
+    <img src="crewmates/yellow.svg" alt="" class="crewmate-decor" style="top:24px; right:6%; --cm-w:150px; --cm-w-m:66px; --cm-rot:6deg; --cm-delay:1.4s;" loading="lazy">
+    <div class="section-header">
+      <span class="section-tag">QUATRO PASSOS</span>
+      <h2 class="section-title">COMO ENTRAR</h2>
+      <div class="title-line"></div>
+      <p class="section-desc">O endereço do servidor é enviado só para quem passa na triagem.</p>
+    </div>
+
+    <div class="mc-join" id="mc-join">
+      <img src="img/mc/creeper.webp" alt="" class="mc-creeper pixel" width="200" height="205" loading="lazy">
+      <div class="mc-steps">
+        <div class="mc-step" id="passo-1" role="tabpanel" aria-labelledby="slot-1">
+          <img src="img/mc/item-balao.png" alt="" class="pixel" width="96" height="96">
+          <div>
+            <h3>PEÇA ACESSO NO WHATSAPP</h3>
+            <p>Entre no grupo de triagem e avise que você quer jogar no servidor de Minecraft.</p>
+            <a href="https://chat.whatsapp.com/DhpgfZ2a5ljCW3VpMiFqtu" class="btn btn-primary" target="_blank" rel="noopener"><span class="btn-icon">ㇲ</span>FAZER TRIAGEM</a>
+          </div>
+        </div>
+        <div class="mc-step" id="passo-2" role="tabpanel" aria-labelledby="slot-2">
+          <img src="img/mc/item-pergaminho.png" alt="" class="pixel" width="96" height="96">
+          <div>
+            <h3>RESPONDA ÀS PERGUNTAS</h3>
+            <p>Um admin envia as perguntas da triagem. Responda com sinceridade: a análise leva até 24 horas.</p>
+          </div>
+        </div>
+        <div class="mc-step" id="passo-3" role="tabpanel" aria-labelledby="slot-3">
+          <img src="img/mc/item-chave.png" alt="" class="pixel" width="96" height="96">
+          <div>
+            <h3>RECEBA O ENDEREÇO</h3>
+            <p>Aprovado, você recebe do admin o endereço e a porta do servidor.</p>
+            <p>Não passe para ninguém: é isso que mantém o mundo seguro.</p>
+          </div>
+        </div>
+        <div class="mc-step" id="passo-4" role="tabpanel" aria-labelledby="slot-4">
+          <img src="img/mc/item-porta.png" alt="" class="pixel" width="96" height="96">
+          <div>
+            <h3>ENTRE NO MUNDO</h3>
+            <p>No Minecraft, abra Jogar, vá em Servidores e toque em Adicionar servidor. Preencha assim:</p>
+            <dl class="mc-form">
+              <div><dt>Nome</dt><dd>Hexer</dd></div>
+              <div><dt>Endereço</dt><dd>o que o admin enviou</dd></div>
+              <div><dt>Porta</dt><dd>a que o admin enviou</dd></div>
+            </dl>
+            <p>Joga no console? Lá o caminho é diferente, então peça ajuda a um admin.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="mc-controls">
+        <div class="mc-hotbar" role="tablist" aria-label="Passos para entrar no servidor">
+          <button class="mc-slot" type="button" role="tab" id="slot-1" aria-controls="passo-1" aria-label="Passo 1: pedir acesso"><img src="img/mc/item-balao.png" alt="" class="pixel"><b>1</b><span>Pedir acesso</span></button>
+          <button class="mc-slot" type="button" role="tab" id="slot-2" aria-controls="passo-2" aria-label="Passo 2: triagem"><img src="img/mc/item-pergaminho.png" alt="" class="pixel"><b>2</b><span>Triagem</span></button>
+          <button class="mc-slot" type="button" role="tab" id="slot-3" aria-controls="passo-3" aria-label="Passo 3: endereço"><img src="img/mc/item-chave.png" alt="" class="pixel"><b>3</b><span>Endereço</span></button>
+          <button class="mc-slot" type="button" role="tab" id="slot-4" aria-controls="passo-4" aria-label="Passo 4: entrar"><img src="img/mc/item-porta.png" alt="" class="pixel"><b>4</b><span>Entrar</span></button>
+        </div>
+        <button class="mc-next" type="button">PRÓXIMO PASSO ›</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ANTES DE ENTRAR -->
+  <section class="mc-gate" id="antes-de-entrar">
+    <div class="mc-gate-inner">
+      <div class="mc-gate-box reveal">
+        <h2>ANTES DE ENTRAR</h2>
+        <ul class="req-list">
+          <li class="req-item req-ok"><span class="req-status">✓</span><div><strong>Minecraft Bedrock original</strong><span>É a versão de celular, console e Windows</span></div></li>
+          <li class="req-item req-ok"><span class="req-status">✓</span><div><strong>Triagem aprovada</strong><span>A mesma do grupo de Among Us</span></div></li>
+          <li class="req-item req-ok"><span class="req-status">✓</span><div><strong>Respeito com todo mundo</strong><span>Vale seguir as <a href="#regras-do-mundo">regras do mundo</a> e as <a href="regras.html">do grupo</a></span></div></li>
+          <li class="req-item req-x"><span class="req-status">✗</span><div><strong>Java Edition</strong><span>O servidor é só Bedrock, então ela não conecta</span></div></li>
+          <li class="req-item req-x"><span class="req-status">✗</span><div><strong>Hacks e trapaças</strong><span>Nada de hacks, X-ray ou duplicação de itens</span></div></li>
+        </ul>
+        <a href="https://chat.whatsapp.com/DhpgfZ2a5ljCW3VpMiFqtu" class="btn btn-primary btn-large" target="_blank" rel="noopener">INICIAR TRIAGEM</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <img src="logo.png" alt="" class="footer-logo" width="110" height="110">
+    <div class="footer-content">
+      <p class="footer-name">HEXER AMONG US</p>
+      <a href="https://www.instagram.com/hexer.among/" class="footer-social" target="_blank" rel="noopener" aria-label="Instagram da Hexer Among Us: @hexer.among">
+        <svg class="ig-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <defs>
+            <radialGradient id="ig-gradient" cx="7.2" cy="25.7" r="30.7" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stop-color="#fdf497"/>
+              <stop offset="0.05" stop-color="#fdf497"/>
+              <stop offset="0.45" stop-color="#fd5949"/>
+              <stop offset="0.6" stop-color="#d6249f"/>
+              <stop offset="0.9" stop-color="#285aeb"/>
+            </radialGradient>
+          </defs>
+          <g fill="none" stroke="url(#ig-gradient)" stroke-width="2.16">
+            <rect x="1.08" y="1.08" width="21.84" height="21.84" rx="5.9"/>
+            <circle cx="12" cy="12" r="5.08"/>
+          </g>
+          <circle cx="18.41" cy="5.59" r="1.44" fill="url(#ig-gradient)"/>
+        </svg>
+        <span>@hexer.among</span>
+      </a>
+      <p class="footer-copy">© 2026 · Todos os direitos reservados · Grupo Hexer Among Us</p>
+    </div>
+    <div class="footer-line"></div>
+  </footer>
+
+  <script src="script.js"></script>
+
+  <!-- Ilha 3D do topo (cenário em voxel.js) e barra de itens do "Como entrar" -->
+  <script type="module" src="minecraft.js"></script>
+
+  <!-- Logo 3D: entrada (gira e explode) na primeira página da visita. Three.js via CDN; sem ele, a tela de carregamento só esmaece -->
+  <script type="module" src="logo3d.js"></script>
+</body>
+</html>

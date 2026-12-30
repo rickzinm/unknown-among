@@ -290,6 +290,7 @@ body {
 }
 
 .nav-title {
+  white-space: nowrap;
   font-family: var(--font-main);
   font-size: 0.75rem;
   font-weight: 700;
@@ -302,6 +303,12 @@ body {
   list-style: none;
   gap: 40px;
   align-items: center;
+}
+
+/* Telas médias: o menu inteiro precisa caber ao lado do nome */
+@media (min-width: 901px) and (max-width: 1150px) {
+  .navbar, .navbar.scrolled { padding-left: 30px; padding-right: 30px; }
+  .nav-links { gap: 20px; }
 }
 
 .nav-links a {
@@ -1777,6 +1784,64 @@ body {
   font-style: italic;
 }
 
+/* ===== CHAMADA DO MINECRAFT (PÁGINA INICIAL) ===== */
+.mc-teaser {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  min-height: 620px;
+  margin: 40px 0 0;
+  overflow: hidden;
+}
+
+.mc-teaser-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 70% 50%;
+}
+
+/* Funde a imagem com o preto do site e escurece o lado do texto */
+.mc-teaser::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, #000 0%, transparent 22%, transparent 74%, #000 100%),
+    linear-gradient(90deg, rgba(0,0,0,0.88) 0%, rgba(0,0,0,0.7) 34%, transparent 64%);
+}
+
+.mc-teaser-text {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 80px 60px;
+}
+
+.mc-teaser-text > * { max-width: 500px; }
+.mc-teaser-text .section-tag { color: rgba(255,255,255,0.7); }
+
+.mc-teaser-text p {
+  margin-bottom: 32px;
+  font-size: 1.1rem;
+  line-height: 1.7;
+  color: rgba(255,255,255,0.8);
+}
+
+@media (max-width: 900px) {
+  .mc-teaser { align-items: flex-end; min-height: 660px; margin: 20px 0 0; }
+  .mc-teaser + .has-peek-cat { margin-top: 130px; }
+  .mc-teaser-img { height: 66%; object-position: 84% 50%; }
+  .mc-teaser::after { background: linear-gradient(180deg, #000 0%, transparent 16%, transparent 36%, #000 66%); }
+  .mc-teaser-text { padding: 0 25px 40px; text-align: center; }
+  .mc-teaser-text > * { margin-left: auto; margin-right: auto; }
+}
+
 /* ===== TRIAGEM ===== */
 .triagem-layout {
   display: flex;
@@ -2156,6 +2221,7 @@ body {
   .nav-links.open li:nth-child(4) { transition-delay: 0.27s; }
   .nav-links.open li:nth-child(5) { transition-delay: 0.32s; }
   .nav-links.open li:nth-child(6) { transition-delay: 0.37s; }
+  .nav-links.open li:nth-child(7) { transition-delay: 0.42s; }
 
   /* Uma linha por item: número, nome e seta */
   .nav-links a {
@@ -2251,3 +2317,23 @@ body {
 /* A Netlify injeta o selo em um iframe com este id. O estilo dele vem inline,
    por isso o !important. */
 #nl-badge-frame { display: none !important; }
+
+/* ===== CARDS ALINHADOS E APROVEITANDO A LARGURA ===== */
+/* O destaque fica na mesma linha dos outros: só a borda o diferencia */
+.about-card.featured { transform: none !important; }
+.about-card.featured:hover { transform: translateY(-5px) !important; }
+
+@media (min-width: 901px) {
+  .triagem-layout { max-width: 1160px; }
+  .triagem-col { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
+
+  .config-layout { grid-template-columns: 1fr 1fr; gap: 24px; max-width: 1100px; }
+
+  .rules-grid { grid-template-columns: 1fr 1fr; max-width: 1100px; }
+
+  .roles-grid { grid-template-columns: 1fr 1fr; max-width: 1020px; }
+
+  /* Card que sobra sozinho na última linha ocupa a largura toda */
+  .rules-grid > .rule-item:last-child:nth-child(odd),
+  .roles-grid > .role-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
